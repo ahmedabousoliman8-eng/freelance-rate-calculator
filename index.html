@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة سعر الفريلانسر</title>
+<meta name="claude:search" content="حاسبة مجانية تحسب سعر الساعة والمشروع للعامل المستقل. يدخل المستخدم الدخل الشهري المطلوب والمصاريف والضرائب وساعات العمل وعمولة المنصة، فتظهر له أقل سعر ساعة يجب أن يطلبه وتوزيع كل ساعة وسعر المشروع. صفحة عربية بشريط أزرق كوبالت ولوحات أرقام كبيرة. تُعرف أيضاً بـ freelance rate calculator أو حاسبة التسعير.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b10,#eef1fb);--mut:light-dark(#4a5066,#a3abc6);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dcf5,#26304f);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--co);color:#fff}
+header .band{padding-block:clamp(22px,3vw,40px)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;max-width:62ch;color:#dfe6ff;font-size:17px}
+h2{font-size:22px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.4vw,26px)}
+label{display:block;font-weight:500;margin:0 0 6px;font-size:15px}
+.f{margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.hint{color:var(--mut);font-size:13px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{flex:none}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{background:var(--co);color:#fff;border-radius:6px;padding:clamp(18px,3vw,30px);margin-bottom:16px}
+.big .k{font-size:15px;color:#dfe6ff}
+.big .v{font:600 clamp(44px,8vw,76px)/1 "Space Grotesk","IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:right;margin:8px 0}
+.big .s{color:#dfe6ff;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.stat{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:14px}
+.stat b{display:block;font:600 26px/1.15 "Space Grotesk","IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:right}
+.stat span{color:var(--mut);font-size:13px}
+.bar{display:flex;height:34px;border-radius:4px;overflow:hidden;margin:10px 0 12px}
+.bar i{display:block;height:100%}
+.leg{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.leg li{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.leg li span:first-child::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:8px;background:var(--c);vertical-align:-1px}
+.num{direction:ltr;font-weight:500}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+@media(max-width:520px){.proj{grid-template-columns:minmax(0,1fr)}}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px}
+.out b{font:600 20px "Space Grotesk","IBM Plex Sans Arabic",sans-serif;direction:ltr;display:inline-block}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tips div{border-top:3px solid var(--co2);padding-top:10px}
+.tips h3{margin:0 0 6px;font-size:17px}
+.tips p{margin:0;color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.primary{background:var(--co);border-color:var(--co);color:#fff}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+#msg{color:var(--co2);font-size:14px;min-height:1.4em}
+</style>
+</head>
+<body>
+<header><div class="band"><div class="wrap">
+<h1>حاسبة سعر الفريلانسر</h1>
+<p>اعرف أقل سعر ساعة لازم تطلبه علشان توصل للدخل اللي عايزه، بعد المصاريف والضرائب وعمولة المنصة والساعات اللي مش بتتحاسب عليها.</p>
+</div></div></header>
+
+<main class="band"><div class="wrap grid">
+<section class="panel" aria-labelledby="h-in">
+<h2 id="h-in">بياناتك</h2>
+<div class="row">
+<div class="f"><label for="net">صافي الدخل الشهري المطلوب</label><input id="net" type="number" min="0" inputmode="decimal"></div>
+<div class="f"><label for="cur">العملة</label><select id="cur"><option>USD</option><option>EGP</option><option>SAR</option><option>AED</option><option>EUR</option></select></div>
+</div>
+<div class="row">
+<div class="f"><label for="exp">مصاريف الشغل شهرياً</label><input id="exp" type="number" min="0" inputmode="decimal"><div class="hint">إنترنت، أدوات، اشتراكات، جهاز</div></div>
+<div class="f"><label for="tax">ضرائب وتأمينات %</label><input id="tax" type="number" min="0" max="90" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div class="f"><label for="hrs">ساعات العمل في الأسبوع</label><input id="hrs" type="number" min="1" max="100" inputmode="decimal"></div>
+<div class="f"><label for="bill">نسبة الساعات المدفوعة %</label><input id="bill" type="number" min="5" max="100" inputmode="decimal"><div class="hint">الباقي تواصل وعروض وتعديلات</div></div>
+</div>
+<div class="row">
+<div class="f"><label for="vac">أسابيع إجازة في السنة</label><input id="vac" type="number" min="0" max="40" inputmode="decimal"></div>
+<div class="f"><label for="buf">هامش أمان %</label><input id="buf" type="number" min="0" max="100" inputmode="decimal"><div class="hint">للشهور الهادية والطوارئ</div></div>
+</div>
+<div class="f"><label id="l-fee">عمولة المنصة</label>
+<div class="chips" id="plats" role="group" aria-labelledby="l-fee"></div>
+<div class="row" style="margin-top:10px"><div><label for="fee">النسبة %</label><input id="fee" type="number" min="0" max="60" inputmode="decimal"></div></div>
+<div class="hint">النسب تقريبية وتتغير، راجع صفحة رسوم المنصة.</div>
+</div>
+<div class="actions"><button id="reset" type="button">الرجوع للمثال</button></div>
+</section>
+
+<section aria-labelledby="h-out">
+<h2 id="h-out">سعرك</h2>
+<div class="big">
+<div class="k">أقل سعر ساعة تكتبه على المنصة</div>
+<div class="v" id="rate">—</div>
+<div class="s" id="rate-s"></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="day">—</b><span>يوم عمل (8 ساعات)</span></div>
+<div class="stat"><b id="week">—</b><span>أسبوع كامل</span></div>
+<div class="stat"><b id="bh">—</b><span>ساعة مدفوعة في السنة</span></div>
+</div>
+<div class="panel" style="margin-bottom:16px">
+<h2 style="font-size:18px;margin:0">كل ساعة بتروح فين</h2>
+<div class="bar" id="bar"></div>
+<ul class="leg" id="leg"></ul>
+</div>
+<div class="panel">
+<h2 style="font-size:18px">سعر مشروع</h2>
+<div class="proj">
+<div><label for="ph">ساعات المشروع المتوقعة</label><input id="ph" type="number" min="1" inputmode="decimal"></div>
+<div><label>اطلب من العميل</label><div class="out"><b id="pp">—</b></div></div>
+<div><label>يوصلك بعد العمولة</label><div class="out"><b id="pr">—</b></div></div>
+</div>
+<div class="actions" style="margin-top:14px"><button class="primary" id="copy" type="button">انسخ الملخص</button></div>
+<div id="msg" aria-live="polite"></div>
+</div>
+<p class="hint">الأرقام عند الفتح مثال توضيحي، غيّرها ببياناتك وهتتحفظ على جهازك.</p>
+</section>
+</div></main>
+
+<section class="band" style="background:var(--zone)"><div class="wrap">
+<h2>ليه السعر أعلى مما كنت متوقع</h2>
+<div class="tips">
+<div><h3>مش كل ساعة بتتحاسب</h3><p>البحث عن شغل والعروض والرسائل والتعديلات المجانية بتاخد جزء كبير من وقتك. لو 60% بس من وقتك مدفوع، كل ساعة لازم تغطي ساعة ونص تقريباً.</p></div>
+<div><h3>العمولة بتتخصم من الإجمالي</h3><p>عمولة 20% معناها إنك لازم تطلب 125 علشان يوصلك 100، مش 120.</p></div>
+<div><h3>الإجازة والشهور الهادية</h3><p>السنة مش 52 أسبوع شغل. هامش الأمان بيحميك من شهر من غير مشاريع.</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">الحساب كله بيحصل في المتصفح، ومفيش أي بيانات بتتبعت لأي مكان.</div></footer>
+
+<script>
+{
+const D={net:1500,cur:"USD",exp:100,tax:10,hrs:40,bill:60,vac:4,buf:15,fee:20,ph:20};
+const P=[["تعامل مباشر",0],["مستقل",20],["خمسات",20],["Upwork",10],["Fiverr",20]];
+const ids=Object.keys(D);
+const $=id=>document.getElementById(id);
+const K="frc-v1";
+let S={...D};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const fill=()=>ids.forEach(k=>$(k).value=S[k]);
+const n=k=>Math.max(0,parseFloat($(k).value)||0);
+const fmt=(v,d=0)=>isFinite(v)?v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d})+" "+S.cur:"—";
+const plats=$("plats");
+plats.innerHTML=P.map(([t,f],i)=>`<button type="button" data-i="${i}">${t} ${f}%</button>`).join("");
+const mark=()=>plats.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+P[b.dataset.i][1]===n("fee")&&b.dataset.sel==="1"?"true":"false"));
+plats.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;plats.querySelectorAll("button").forEach(x=>x.dataset.sel="0");b.dataset.sel="1";$("fee").value=P[b.dataset.i][1];calc()});
+let out="";
+function calc(){
+ids.forEach(k=>S[k]=k==="cur"?$(k).value:n(k));
+try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+const tax=Math.min(S.tax,90)/100,fee=Math.min(S.fee,60)/100,buf=S.buf/100;
+const weeks=Math.max(1,52-S.vac);
+const bh=S.hrs*(Math.min(S.bill,100)/100)*weeks;
+const netY=S.net*12,expY=S.exp*12;
+const pre=(netY+expY)/(1-tax);
+const taxY=pre-netY-expY;
+const bufY=pre*buf;
+const recv=pre+bufY;
+const r=recv/bh;
+const list=r/(1-fee);
+const feeH=list-r;
+$("rate").textContent=fmt(list,list<100?1:0);
+$("rate-s").textContent=`يوصلك منها ${fmt(r,1)} بعد العمولة`;
+$("day").textContent=fmt(list*8);
+$("week").textContent=fmt(list*S.hrs*Math.min(S.bill,100)/100);
+$("bh").textContent=isFinite(bh)?Math.round(bh).toLocaleString("en-US"):"—";
+const parts=[["صافي ليك",netY/bh,"#1240e0"],["مصاريف",expY/bh,"#6f8cff"],["ضرائب",taxY/bh,"#0b0b10"],["هامش أمان",bufY/bh,"#00a862"],["عمولة المنصة",feeH,"#ff4a1c"]];
+const tot=parts.reduce((a,p)=>a+p[1],0)||1;
+$("bar").innerHTML=parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}" title="${p[0]}"></i>`).join("");
+$("leg").innerHTML=parts.map(p=>`<li style="--c:${p[2]}"><span>${p[0]}</span><span class="num">${fmt(p[1],1)} · ${Math.round(p[1]/tot*100)}%</span></li>`).join("");
+const pp=list*S.ph,pr=r*S.ph;
+$("pp").textContent=fmt(pp);$("pr").textContent=fmt(pr);
+mark();
+out=`سعري كفريلانسر:\n• سعر الساعة: ${fmt(list,1)}\n• يوم عمل: ${fmt(list*8)}\n• مشروع ${S.ph} ساعة: ${fmt(pp)} (يوصلني ${fmt(pr)})\nعلى أساس صافي شهري ${fmt(S.net)}، ${S.hrs} ساعة أسبوعياً، عمولة ${S.fee}%.`;
+}
+document.addEventListener("input",e=>{if(ids.includes(e.target.id)){if(e.target.id==="fee")plats.querySelectorAll("button").forEach(x=>x.dataset.sel="0");calc()}});
+$("reset").addEventListener("click",()=>{S={...D};fill();calc()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(out);$("msg").textContent="اتنسخ الملخص."}catch(e){$("msg").textContent="النسخ مش متاح هنا، حدد النص وانسخه يدوياً."}});
+fill();
+const fi=P.findIndex(p=>p[1]===S.fee);if(fi>=0)plats.children[fi].dataset.sel="1";
+calc();
+}
+</script>
+</body>
+</html>
